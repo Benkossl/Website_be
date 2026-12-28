@@ -1,232 +1,1595 @@
-<!DOCTYPE HTML>
-<html lang="en">
-	<head>
-		<title>Besaval | Business Solutions</title>
-		<meta charset="utf-8" />
-		<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
-		<link rel="stylesheet" href="assets/css/main.css" />
-	</head>
-	<body class="homepage is-preload">
-		<div id="page-wrapper">
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f3ed">
+  <title>Familienchronik – Stammbaum</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #20302b;
+      --muted: #66746d;
+      --paper: #fffefa;
+      --canvas: #f5f3ed;
+      --line: #e2e5dc;
+      --green: #2e6951;
+      --green-dark: #214e3c;
+      --sage: #e8efe7;
+      --gold: #c59c5b;
+      --danger: #a43e36;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
 
-			<!-- Header -->
-				<header id="header">
-					<div class="logo container">
-						<div>
-							<a href="index.html" id="logo" aria-label="Besaval home"><img src="images/HousingV6-Page_.svg" alt="Besaval logo" style="max-height: 60px; width: auto; display: block; margin: 0 auto 0.5em;" /></a>
-							<h1><a href="index.html" id="logo-text">Besaval</a></h1>
-							<p>Powering a Wireless Future.</p>
-						</div>
-					</div>
-				</header>
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--canvas); color: var(--ink); }
+    button, input, select, textarea { font: inherit; }
+    button { cursor: pointer; }
+    .page { width: min(1440px, 100% - 48px); margin: 0 auto; padding: 30px 0 64px; }
+    .topbar { display: flex; justify-content: space-between; align-items: center; gap: 20px; margin-bottom: 36px; }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand-mark { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 14px; background: var(--green); color: white; font-size: 22px; }
+    .brand-name { font-family: Georgia, "Times New Roman", serif; font-size: 19px; font-weight: 700; }
+    .brand-caption { margin-top: 2px; color: var(--muted); font-size: 12px; }
+    .privacy { color: var(--muted); font-size: 13px; }
+    .hero { display: flex; justify-content: space-between; align-items: end; gap: 24px; margin-bottom: 28px; }
+    .eyebrow { color: var(--green); font-size: 11px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }
+    h1 { margin: 8px 0 8px; font-family: Georgia, "Times New Roman", serif; font-size: clamp(32px, 4vw, 48px); font-weight: 500; letter-spacing: -.035em; }
+    .intro { max-width: 650px; margin: 0; color: var(--muted); line-height: 1.6; }
+    .export-actions { display: flex; flex-wrap: wrap; gap: 9px; }
+    .print-format { min-height: 42px; padding: 0 34px 0 11px; border: 1px solid var(--line); border-radius: 10px; background: var(--paper); color: var(--ink); }
+    .button { min-height: 42px; padding: 0 15px; border: 1px solid var(--line); border-radius: 10px; background: var(--paper); color: var(--ink); font-weight: 650; transition: background .15s, border-color .15s, transform .15s; }
+    .button:hover { border-color: #b7c5b8; background: #f7faf6; transform: translateY(-1px); }
+    .button.primary { border-color: var(--green); background: var(--green); color: white; }
+    .button.primary:hover { background: var(--green-dark); }
+    .button.small { min-height: 34px; padding: 0 11px; font-size: 12px; }
+    .layout { display: grid; grid-template-columns: minmax(280px, 340px) minmax(0, 1fr); align-items: start; gap: 22px; }
+    .panel, .tree-panel { border: 1px solid var(--line); border-radius: 18px; background: var(--paper); box-shadow: 0 8px 28px #3143320a; }
+    .panel { position: sticky; top: 20px; padding: 23px; }
+    .panel-heading { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 20px; }
+    h2 { margin: 0; font-family: Georgia, "Times New Roman", serif; font-size: 22px; font-weight: 500; }
+    .form-note { color: var(--muted); font-size: 12px; }
+    .field { margin-bottom: 14px; }
+    .field label { display: block; margin-bottom: 6px; color: #43534c; font-size: 12px; font-weight: 700; }
+    .field input, .field select, .field textarea { width: 100%; min-height: 40px; padding: 9px 11px; border: 1px solid #dfe4dc; border-radius: 9px; outline: none; background: #fff; color: var(--ink); }
+    .field textarea { min-height: 76px; resize: vertical; }
+    .field input:focus, .field select:focus, .field textarea:focus { border-color: #80a58d; box-shadow: 0 0 0 3px #2e695116; }
+    .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .person-links { display: grid; gap: 7px; margin-top: 9px; font-size: 12px; }
+    .person-links a { color: var(--green-dark); overflow-wrap: anywhere; }
+    .link-input-row { display: grid; grid-template-columns: 1fr 1.4fr auto; gap: 6px; margin-bottom: 7px; }
+    .link-input-row input { min-width: 0; width: 100%; min-height: 38px; padding: 7px 8px; border: 1px solid #dfe4dc; border-radius: 8px; }
+    .link-input-row .icon-button { align-self: center; }
+    .person-images { display: grid; grid-template-columns: repeat(auto-fill, minmax(74px, 1fr)); gap: 8px; margin-top: 10px; }
+    .person-image { min-width: 0; margin: 0; text-align: center; }
+    .person-image img { display: block; width: 100%; height: 76px; border-radius: 7px; object-fit: cover; }
+    .person-image figcaption { margin-top: 4px; color: var(--muted); font-size: 11px; overflow-wrap: anywhere; }
+    .image-input-row { display: grid; grid-template-columns: 48px minmax(0, 1fr) auto; align-items: center; gap: 7px; margin: 8px 0; }
+    .image-input-row img { width: 48px; height: 48px; border-radius: 6px; object-fit: cover; }
+    .image-input-row input { min-width: 0; width: 100%; min-height: 38px; padding: 7px 8px; border: 1px solid #dfe4dc; border-radius: 8px; }
+    .field-hint { display: block; margin-top: 5px; color: var(--muted); font-size: 11px; line-height: 1.4; }
+    .form-actions { display: flex; gap: 9px; margin-top: 18px; }
+    .form-actions .button { flex: 1; }
+    .tree-panel { min-height: 500px; overflow: hidden; }
+    .tree-heading { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 22px 24px; border-bottom: 1px solid var(--line); }
+    .tree-heading p { margin: 5px 0 0; color: var(--muted); font-size: 13px; }
+    .count { flex: none; padding: 7px 10px; border-radius: 999px; background: var(--sage); color: var(--green-dark); font-size: 12px; font-weight: 700; }
+    #tree { max-height: min(75vh, 900px); padding: 24px; overflow: auto; cursor: grab; }
+    #tree.is-panning { cursor: grabbing; user-select: none; }
+    .tree-canvas { position: relative; width: max-content; min-width: 100%; }
+    .tree-connections { position: absolute; inset: 0; z-index: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+    .tree-connection { fill: none; stroke: #829589; stroke-width: 2; }
+    .tree-connection.partner { stroke: #a17b42; stroke-dasharray: 6 5; }
+    .generation { min-width: max-content; margin-bottom: 26px; }
+    .generation:last-child { margin-bottom: 0; }
+    .generation-label { display: flex; align-items: center; gap: 10px; margin-bottom: 11px; color: var(--muted); font-size: 11px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
+    .generation-label::after { width: 100%; height: 1px; background: var(--line); content: ""; }
+    .generation-cards { display: flex; flex-wrap: nowrap; justify-content: flex-start; align-items: start; gap: 12px; }
+    .generation { position: relative; z-index: 1; padding: 8px; border-radius: 12px; transition: background .15s, box-shadow .15s; }
+    .generation.is-drop-target { background: #e8efe7; box-shadow: inset 0 0 0 2px var(--green); }
+    .generation-cards:empty::after { padding: 16px; border: 1px dashed #b7c5b8; border-radius: 10px; color: var(--muted); content: "Person hierher ziehen"; font-size: 12px; }
+    .person-card { width: 220px; padding: 15px; border: 1px solid #dfe5dc; border-top: 3px solid var(--green); border-radius: 12px; background: #fff; cursor: grab; }
+    .person-card.is-dragging { opacity: .5; }
+    .person-card:active { cursor: grabbing; }
+    .person-top { display: flex; justify-content: space-between; gap: 8px; align-items: start; }
+    .person-pair { display: flex; flex: 0 0 auto; width: max-content; min-width: 220px; justify-content: center; align-items: stretch; gap: 8px; }
+    .person-pair .person-card { flex: 0 0 220px; }
+    .person-name { min-width: 0; width: 100%; font-family: Georgia, "Times New Roman", serif; font-size: 17px; font-weight: 700; }
+    .person-name-first, .person-name-last { display: block; width: 100%; overflow-wrap: anywhere; white-space: normal; }
+    .card-actions { display: flex; justify-content: flex-end; gap: 3px; margin-top: 10px; }
+    .icon-button { padding: 3px 5px; border: 0; border-radius: 5px; background: transparent; color: var(--muted); font-size: 12px; }
+    .icon-button:hover { background: var(--sage); color: var(--green-dark); }
+    .person-dates { margin-top: 7px; color: var(--muted); font-size: 12px; }
+    .person-place { margin-top: 7px; color: #45554d; font-size: 12px; }
+    .person-relations { display: grid; gap: 4px; margin-top: 11px; padding-top: 10px; border-top: 1px solid #edf0e9; color: var(--muted); font-size: 11px; line-height: 1.4; }
+    .person-notes { margin-top: 9px; color: #59665f; font-size: 12px; line-height: 1.45; white-space: pre-wrap; overflow-wrap: anywhere; }
+    .empty-state { padding: 82px 20px; text-align: center; }
+    .empty-icon { display: grid; place-items: center; width: 58px; height: 58px; margin: 0 auto 15px; border-radius: 20px; background: var(--sage); color: var(--green); font-size: 28px; }
+    .empty-state h3 { margin: 0 0 7px; font-family: Georgia, "Times New Roman", serif; font-size: 22px; font-weight: 500; }
+    .empty-state p { max-width: 360px; margin: 0 auto; color: var(--muted); font-size: 13px; line-height: 1.6; }
+    #status { min-height: 20px; margin-top: 13px; color: var(--danger); font-size: 12px; line-height: 1.5; }
+    .footer-note { margin: 20px 2px 0; color: var(--muted); font-size: 12px; line-height: 1.5; }
+    @media (max-width: 860px) {
+      .hero { align-items: start; flex-direction: column; }
+      .layout { grid-template-columns: 1fr; }
+      .panel { position: static; }
+    }
+    @media (max-width: 520px) {
+      .page { width: min(100% - 28px, 1440px); padding-top: 18px; }
+      .topbar { margin-bottom: 25px; }
+      .privacy { max-width: 135px; text-align: right; line-height: 1.4; }
+      .export-actions { width: 100%; }
+      .export-actions .button { flex: 1; }
+      .tree-heading { padding: 18px; }
+      #tree { padding: 18px; }
+      .person-card { width: 205px; }
+    }
+    @media print {
+      @page { margin: 0; }
+      html, body { width: 100%; height: 100%; background: #fff; }
+      body { margin: 0; }
+      .page { width: 100%; max-width: none; margin: 0; padding: 0; }
+      .topbar, .hero, .panel, .tree-heading, .footer-note, .export-actions, .card-actions { display: none !important; }
+      .layout { display: block; }
+      .tree-panel { width: 100%; min-height: 0; border: 0; border-radius: 0; box-shadow: none; overflow: hidden; page-break-inside: avoid; }
+      #tree { max-height: none; width: var(--print-width, 100%); height: var(--print-height, auto); padding: 0; overflow: hidden; cursor: default; }
+      .tree-canvas { width: var(--print-canvas-width, 100%) !important; height: var(--print-canvas-height, auto) !important; min-width: 0; zoom: var(--print-scale, 1); }
+      .tree-connections { width: 100% !important; height: 100% !important; }
+      .generation { height: 70px; margin-bottom: 4px; padding: 3px; break-inside: avoid; }
+      .generation-label { margin-bottom: 4px; font-size: 8px; }
+      .generation-cards { gap: 6px; }
+      .person-card { width: 150px; min-height: 58px; padding: 8px; break-inside: avoid; }
+      .person-name { font-size: 12px; }
+      .person-dates, .person-place, .person-relations, .person-links, .person-notes, .person-images { display: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">⌘</div>
+        <div>
+          <div class="brand-name">Familienchronik</div>
+          <div class="brand-caption">Ihre Familiengeschichte an einem Ort</div>
+        </div>
+      </div>
+      <div class="privacy">Privat gespeichert auf diesem Gerät</div>
+    </header>
 
-			<!-- Nav -->
-				<nav id="nav">
-					<ul>
-						<li class="nav-logo"><img src="images/HousingV6-Page_.svg" alt="Besaval logo" /></li>
-						<li class="language-switch"><button type="button" data-language="de">DE</button><button type="button" data-language="en">EN</button></li>
-						<li class="current"><a href="index.html">Home</a></li>
-						<li><a href="Technology.html">Technology</a></li>
-						<li><a href="Produkte.html">Produkte</a></li>
-						<li><a href="Über uns.html">Über uns</a></li>
-						<li><a href="Kontakt.html">Kontakt</a></li>
-					</ul>
-				</nav>
+    <section class="hero">
+      <div>
+        <div class="eyebrow">Familie · Erinnerungen · Herkunft</div>
+        <h1>Ihr Stammbaum</h1>
+        <p class="intro">Halten Sie fest, wer zu Ihrer Familie gehört. Fügen Sie Personen und ihre Beziehungen hinzu – Ihr Stammbaum aktualisiert sich sofort.</p>
+      </div>
+      <div class="export-actions" aria-label="Stammbaum sichern und exportieren">
+        <button class="button" id="import-button" type="button">Stammbaum importieren</button>
+        <button class="button" id="backup-button" type="button">Stammbaum sichern</button>
+        <input id="import-file" type="file" accept=".json,application/json" hidden>
+        <select class="print-format" id="print-format" aria-label="Papierformat für den Stammbaum">
+          <option value="portrait">Hochformat</option>
+          <option value="landscape">Querformat</option>
+        </select>
+        <button class="button" id="pdf-button" type="button">Stammbaum als PDF</button>
+        <button class="button" id="word-button" type="button">Word exportieren</button>
+        <button class="button" id="excel-button" type="button">Excel exportieren</button>
+      </div>
+    </section>
 
-			<!-- Banner -->
-				<section id="banner">
-					<div class="content">
-						<h2>Energy independence through wireless power</h2>
-						<p>We help people to a sustainable and independent future through innovative wireless power solutions.</p>
-						<a href="Technology.html" class="button scrolly">Discover more</a>
-					</div>
-				</section>
+    <div class="layout">
+      <aside class="panel">
+        <div class="panel-heading">
+          <h2 id="form-title">Person hinzufügen</h2>
+          <span class="form-note">* Pflichtfeld</span>
+        </div>
+        <form id="person-form">
+          <input id="person-id" type="hidden">
+          <div class="field">
+            <label for="name">Vor- und Nachname *</label>
+            <input id="name" name="name" maxlength="120" required autocomplete="name" placeholder="z. B. Anna Beispiel">
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="birth">Geboren</label>
+              <input id="birth" name="birth" type="text" inputmode="numeric" maxlength="10"
+                placeholder="TT.MM.JJJJ" pattern="\d{2}\.\d{2}\.\d{4}">
+            </div>
+            <div class="field">
+              <label for="death">Verstorben</label>
+              <input id="death" name="death" type="text" inputmode="numeric" maxlength="10"
+                placeholder="TT.MM.JJJJ" pattern="\d{2}\.\d{2}\.\d{4}">
+            </div>
+          </div>
+          <div class="field">
+            <label for="gender">Geschlecht</label>
+            <select id="gender" name="gender">
+              <option value="">Keine Angabe</option>
+              <option value="male">Männlich</option>
+              <option value="female">Weiblich</option>
+              <option value="diverse">Divers</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="place">Geburtsort oder Wohnort</label>
+            <input id="place" name="place" maxlength="120" placeholder="z. B. Hamburg">
+          </div>
+          <div class="field">
+            <label for="father">Vater</label>
+            <select id="father" name="father"><option value="">Nicht angegeben</option></select>
+          </div>
+          <div class="field">
+            <label for="mother">Mutter</label>
+            <select id="mother" name="mother"><option value="">Nicht angegeben</option></select>
+          </div>
+          <div class="field">
+            <label for="spouse">Partner/in</label>
+            <select id="spouse" name="spouse"><option value="">Nicht angegeben</option></select>
+          </div>
+          <div class="field">
+            <label>Links</label>
+            <div id="links-list" aria-label="Benannte Links"></div>
+            <button class="button small" id="add-link-button" type="button">Link hinzufügen</button>
+          </div>
+          <div class="field">
+            <label for="tree-image-files">Bilder im Stammbaum</label>
+            <input id="tree-image-files" type="file" accept="image/png,image/jpeg,image/webp,image/gif" multiple>
+            <span class="field-hint">Diese Bilder werden auf der Personenkarte angezeigt. PNG, JPEG, WebP oder GIF; maximal 1 MB pro Bild.</span>
+            <div id="tree-images-list" aria-label="Bilder für den Stammbaum mit Namen"></div>
+          </div>
+          <div class="field">
+            <label for="gallery-image-files">Weitere Bilder</label>
+            <input id="gallery-image-files" type="file" accept="image/png,image/jpeg,image/webp,image/gif" multiple>
+            <span class="field-hint">Diese Bilder erscheinen nicht im Stammbaum. Sie können sie hier öffnen. PNG, JPEG, WebP oder GIF; maximal 1 MB pro Bild.</span>
+            <div id="gallery-images-list" aria-label="Weitere Bilder mit Namen"></div>
+          </div>
+          <div class="field">
+            <label for="notes">Notizen</label>
+            <textarea id="notes" name="notes" maxlength="1000" placeholder="Geschichten, Erinnerungen oder weitere Informationen"></textarea>
+          </div>
+          <div class="form-actions">
+            <button class="button primary" id="save-button" type="submit">Person hinzufügen</button>
+            <button class="button" id="cancel-button" type="button" hidden>Abbrechen</button>
+          </div>
+          <div id="status" role="status" aria-live="polite"></div>
+        </form>
+      </aside>
 
-			<!-- Main -->
-				<section id="main">
-					<div class="container">
-						<div class="row gtr-200">
-							<div class="col-12">
+      <section class="tree-panel" aria-labelledby="tree-title">
+        <div class="tree-heading">
+          <div>
+            <h2 id="tree-title">Familienübersicht</h2>
+            <p>Person in eine Generation ziehen · Durchgezogen: Eltern · Gestrichelt: Partner</p>
+          </div>
+          <span class="count" id="person-count">0 Personen</span>
+        </div>
+        <div id="tree" aria-live="polite"></div>
+      </section>
+    </div>
+    <p class="footer-note">Ihre Einträge werden ausschließlich in diesem Browser gespeichert. Mit „Stammbaum sichern“ können Sie eine Sicherung erstellen und später wieder importieren.</p>
+  </main>
 
-								<!-- Highlight -->
-									<section class="box highlight">
-										<ul class="special">
-											<li><a href="#" class="icon solid fa-search"><span class="label">Strategy</span></a></li>
-											<li><a href="#" class="icon solid fa-tablet-alt"><span class="label">Digital</span></a></li>
-											<li><a href="#" class="icon solid fa-flask"><span class="label">Innovation</span></a></li>
-											<li><a href="#" class="icon solid fa-cog"><span class="label">Systems</span></a></li>
-										</ul>
-										<header>
-											<h2>Solutions designed for sustainable growth</h2>
-											<p>Technology, strategy, and execution aligned to your business goals</p>
-										</header>
-										<p>
-											We help companies modernize their processes, improve efficiency, and unlock new opportunities through
-											practical digital solutions and a clear strategic focus.
-										</p>
-									</section>
+  <script>
+    (() => {
+      "use strict";
+      const STORAGE_KEY = "familienchronik.people.v1";
+      const DEFAULT_STAMMBAUM_URL = "./mein-stammbaum.json";
+      const form = document.getElementById("person-form");
+      const fields = {
+        id: document.getElementById("person-id"),
+        name: document.getElementById("name"),
+        birth: document.getElementById("birth"),
+        death: document.getElementById("death"),
+        gender: document.getElementById("gender"),
+        place: document.getElementById("place"),
+        father: document.getElementById("father"),
+        mother: document.getElementById("mother"),
+        spouse: document.getElementById("spouse"),
+        notes: document.getElementById("notes")
+      };
+      const linksList = document.getElementById("links-list");
+      const treeImagesList = document.getElementById("tree-images-list");
+      const galleryImagesList = document.getElementById("gallery-images-list");
+      const treeImageFiles = document.getElementById("tree-image-files");
+      const galleryImageFiles = document.getElementById("gallery-image-files");
+      const MAX_IMAGE_BYTES = 1024 * 1024;
+      let people = loadPeople();
+      synchronizePartnerGenerations();
 
-							</div>
-							<div class="col-12">
+      function loadPeople() {
+        try {
+          const stored = localStorage.getItem(STORAGE_KEY);
+          const parsed = stored ? JSON.parse(stored) : [];
+          if (!Array.isArray(parsed)) throw new Error("Die gespeicherten Daten haben ein ungültiges Format.");
+          return parsed
+            .filter(person => person && typeof person.id === "string" && typeof person.name === "string")
+            .map(person => {
+              let links = [];
+              let images = [];
+              let additionalImages = [];
+              try {
+                links = normalizeLinks(person.links ?? []);
+              } catch (error) {
+                setStatus(`Ungültige gespeicherte Links für „${person.name}“ wurden ignoriert: ${error.message}`);
+              }
+              try {
+                images = normalizeImages(person.images ?? []);
+              } catch (error) {
+                setStatus(`Ungültige gespeicherte Bilder für „${person.name}“ wurden ignoriert: ${error.message}`);
+              }
+              try {
+                additionalImages = normalizeImages(person.additionalImages ?? []);
+              } catch (error) {
+                setStatus(`Ungültige weitere Bilder für „${person.name}“ wurden ignoriert: ${error.message}`);
+              }
+              return {
+                ...person,
+                birth: normalizeDate(person.birth),
+                death: normalizeDate(person.death),
+                generation: Number.isInteger(person.generation) && person.generation >= 1 && person.generation <= 1000
+                  ? person.generation : null,
+                gender: ["male", "female", "diverse"].includes(person.gender) ? person.gender : "",
+                links,
+                images,
+                additionalImages
+              };
+            });
+        } catch (error) {
+          document.getElementById("status").textContent = "Gespeicherte Daten konnten nicht geladen werden: " + error.message;
+          return [];
+        }
+      }
 
-								<!-- Features -->
-									<section class="box features">
-										<h2 class="major"><span>What we deliver</span></h2>
-										<div>
-											<div class="row">
-												<div class="col-3 col-6-medium col-12-small">
-													<section class="box feature">
-														<a href="Produkte.html" class="image featured"><img src="images/Prim3_.png" alt="" /></a>
-														<h3><a href="Produkte.html">Wireless Power Devices</a></h3>
-														<p>Innovative solutions for seamless power delivery without the constraints of cables.</p>
-													</section>
-												</div>
-												<div class="col-3 col-6-medium col-12-small">
-													<section class="box feature">
-														<a href="#" class="image featured"><img src="images/pic02.jpg" alt="" /></a>
-														<h3><a href="#">Process Optimization</a></h3>
-														<p>Smarter workflows and improved systems designed for efficiency and scalability.</p>
-													</section>
-												</div>
-												<div class="col-3 col-6-medium col-12-small">
-													<section class="box feature">
-														<a href="#" class="image featured"><img src="images/pic03.jpg" alt="" /></a>
-														<h3><a href="#">Automation</a></h3>
-														<p>Reducing repetitive work and creating more time for strategic, value-driving tasks.</p>
-													</section>
-												</div>
-												<div class="col-3 col-6-medium col-12-small">
-													<section class="box feature">
-														<a href="#" class="image featured"><img src="images/pic04.jpg" alt="" /></a>
-														<h3><a href="#">Long-term Growth</a></h3>
-														<p>Technology that supports sustainable success, adaptability, and competitive advantage.</p>
-													</section>
-												</div>
-												<div class="col-12">
-													<ul class="actions">
-														<li><a href="Produkte.html" class="button large">Explore solutions</a></li>
-														<li><a href="Kontakt.html" class="button alt large">Talk to us</a></li>
-													</ul>
-												</div>
-											</div>
-										</div>
-									</section>
+      function parseDate(value) {
+        const match = /^(\d{2})\.(\d{2})\.(\d{4})$/.exec(value.trim());
+        if (!match) return null;
+        const [, dayText, monthText, yearText] = match;
+        const day = Number(dayText);
+        const month = Number(monthText);
+        const year = Number(yearText);
+        const date = new Date(year, month - 1, day);
+        if (date.getFullYear() !== year || date.getMonth() !== month - 1 || date.getDate() !== day) return null;
+        return { day, month, year, sortValue: year * 10000 + month * 100 + day };
+      }
 
-							</div>
-							<div class="col-12">
+      function normalizeDate(value) {
+        if (typeof value !== "string") return "";
+        const trimmed = value.trim();
+        const isoMatch = /^(\d{4})-(\d{2})-(\d{2})$/.exec(trimmed);
+        if (isoMatch) return `${isoMatch[3]}.${isoMatch[2]}.${isoMatch[1]}`;
+        return parseDate(trimmed) ? trimmed : "";
+      }
 
-								<!-- Blog -->
-									<section class="box blog">
-										<h2 class="major"><span>Why companies choose us</span></h2>
-										<div>
-											<div class="row">
-												<div class="col-9 col-12-medium">
-													<div class="content">
-														<article class="box post">
-															<header>
-																<h3><a href="#">Strategy built around real business needs</a></h3>
-																<p>Practical solutions, measurable outcomes, and long-term value</p>
-															</header>
-															<a href="#" class="image featured"><img src="images/pic05.jpg" alt="" /></a>
-															<p>
-																We work closely with businesses to understand their goals, constraints, and opportunities.
-																From operational efficiency to digital innovation, we create solutions that are clear,
-																scalable, and aligned with long-term business performance.
-															</p>
-															<a href="Über uns.html" class="button">Learn about us</a>
-														</article>
-													</div>
-												</div>
-												<div class="col-3 col-12-medium">
-													<div class="sidebar">
-														<ul class="divided">
-															<li>
-																<article class="box post-summary">
-																	<h3><a href="Technology.html">Technology</a></h3>
-																	<ul class="meta">
-																		<li class="icon fa-check">Modern systems</li>
-																	</ul>
-																</article>
-															</li>
-															<li>
-																<article class="box post-summary">
-																	<h3><a href="Produkte.html">Products</a></h3>
-																	<ul class="meta">
-																		<li class="icon fa-check">Scalable offers</li>
-																	</ul>
-																</article>
-															</li>
-															<li>
-																<article class="box post-summary">
-																	<h3><a href="Kontakt.html">Contact</a></h3>
-																	<ul class="meta">
-																		<li class="icon fa-check">Start a conversation</li>
-																	</ul>
-																</article>
-															</li>
-														</ul>
-													</div>
-												</div>
-											</div>
-										</div>
-									</section>
+      function normalizeLinks(entries) {
+        if (!Array.isArray(entries)) throw new Error("Die Links haben ein ungültiges Format.");
+        return entries.flatMap((link, index) => {
+          if (!link || typeof link !== "object" || Array.isArray(link)
+            || typeof link.name !== "string" || typeof link.url !== "string") {
+            throw new Error(`Link ${index + 1} ist ungültig.`);
+          }
+          const name = link.name.trim();
+          const rawUrl = link.url.trim();
+          if (!name && !rawUrl) return [];
+          if (!name || !rawUrl) throw new Error(`Bitte geben Sie bei Link ${index + 1} sowohl einen Namen als auch eine URL ein.`);
+          if (name.length > 100 || rawUrl.length > 2048) {
+            throw new Error(`Link ${index + 1} überschreitet die zulässige Länge.`);
+          }
+          let url;
+          try {
+            url = new URL(rawUrl);
+          } catch {
+            throw new Error(`Die URL bei Link „${name}“ ist ungültig.`);
+          }
+          if (url.protocol !== "http:" && url.protocol !== "https:") {
+            throw new Error(`Der Link „${name}“ muss eine HTTP- oder HTTPS-Adresse sein.`);
+          }
+          return [{ name, url: url.href }];
+        });
+      }
 
-							</div>
-						</div>
-					</div>
-				</section>
+      function addLinkRow(link = {}) {
+        const row = document.createElement("div");
+        row.className = "link-input-row";
+        const name = document.createElement("input");
+        name.type = "text";
+        name.maxLength = 100;
+        name.placeholder = "Name";
+        name.setAttribute("aria-label", "Name des Links");
+        name.value = link.name || "";
+        const url = document.createElement("input");
+        url.type = "url";
+        url.maxLength = 2048;
+        url.placeholder = "https://…";
+        url.setAttribute("aria-label", "URL des Links");
+        url.value = link.url || "";
+        const remove = document.createElement("button");
+        remove.className = "icon-button";
+        remove.type = "button";
+        remove.textContent = "Entfernen";
+        remove.setAttribute("aria-label", "Link entfernen");
+        remove.addEventListener("click", () => row.remove());
+        row.append(name, url, remove);
+        linksList.append(row);
+      }
 
-			<!-- Footer -->
-				<footer id="footer">
-					<div class="container">
-						<div class="row gtr-200">
-							<div class="col-12">
+      function readLinkRows() {
+        return normalizeLinks([...linksList.querySelectorAll(".link-input-row")].map(row => {
+          const [name, url] = row.querySelectorAll("input");
+          return { name: name.value, url: url.value };
+        }));
+      }
 
-								<section>
-									<h2 class="major"><span>About Besaval</span></h2>
-									<p>
-										Besaval helps organizations improve performance through modern technology, efficient systems,
-										and a clear focus on sustainable business growth.
-									</p>
-								</section>
+      function setLinkRows(links = []) {
+        linksList.replaceChildren();
+        links.forEach(addLinkRow);
+      }
 
-							</div>
-							<div class="col-12">
+      function normalizeImages(entries) {
+        if (!Array.isArray(entries)) throw new Error("Die Bilder haben ein ungültiges Format.");
+        return entries.flatMap((image, index) => {
+          if (!image || typeof image !== "object" || Array.isArray(image)
+            || typeof image.name !== "string" || typeof image.data !== "string") {
+            throw new Error(`Bild ${index + 1} ist ungültig.`);
+          }
+          const name = image.name.trim();
+          const data = image.data;
+          if (!name || name.length > 100) throw new Error(`Bild ${index + 1} benötigt einen Namen mit höchstens 100 Zeichen.`);
+          const match = /^data:image\/(png|jpeg|webp|gif);base64,([A-Za-z0-9+/]+={0,2})$/.exec(data);
+          if (!match || Math.floor(match[2].length * 3 / 4) > MAX_IMAGE_BYTES) {
+            throw new Error(`Bild „${name}“ ist ungültig oder größer als 1 MB.`);
+          }
+          return [{ name, data }];
+        });
+      }
 
-								<section>
-									<h2 class="major"><span>Get in touch</span></h2>
-									<ul class="contact">
-										<li><a class="icon brands fa-facebook-f" href="#"><span class="label">Facebook</span></a></li>
-										<li><a class="icon brands fa-twitter" href="#"><span class="label">Twitter</span></a></li>
-										<li><a class="icon brands fa-instagram" href="#"><span class="label">Instagram</span></a></li>
-										<li><a class="icon brands fa-dribbble" href="#"><span class="label">Dribbble</span></a></li>
-										<li><a class="icon brands fa-linkedin-in" href="#"><span class="label">LinkedIn</span></a></li>
-									</ul>
-								</section>
+      function addImageRow(image, list) {
+        const row = document.createElement("div");
+        row.className = "image-input-row";
+        const preview = document.createElement("img");
+        preview.src = image.data;
+        preview.alt = "";
+        const open = document.createElement("a");
+        open.href = image.data;
+        open.target = "_blank";
+        open.rel = "noopener noreferrer";
+        open.setAttribute("aria-label", `Bild ${image.name} öffnen`);
+        open.append(preview);
+        const name = document.createElement("input");
+        name.type = "text";
+        name.maxLength = 100;
+        name.required = true;
+        name.placeholder = "Bildname";
+        name.setAttribute("aria-label", "Name des Bildes");
+        name.value = image.name;
+        const remove = document.createElement("button");
+        remove.className = "icon-button";
+        remove.type = "button";
+        remove.textContent = "Entfernen";
+        remove.setAttribute("aria-label", `Bild ${image.name} entfernen`);
+        remove.addEventListener("click", () => row.remove());
+        row.append(open, name, remove);
+        list.append(row);
+      }
 
-							</div>
-						</div>
+      function readImageRows(list) {
+        return normalizeImages([...list.querySelectorAll(".image-input-row")].map(row => ({
+          name: row.querySelector("input").value,
+          data: row.querySelector("img").src
+        })));
+      }
 
-						<div id="copyright">
-							<ul class="menu">
-								<li>&copy; Besaval. All rights reserved</li>
-							</ul>
-						</div>
+      function setImageRows(list, images = []) {
+        list.replaceChildren();
+        normalizeImages(images).forEach(image => addImageRow(image, list));
+      }
 
-					</div>
-				</footer>
+      function readFileAsDataUrl(file) {
+        return new Promise((resolve, reject) => {
+          const reader = new FileReader();
+          reader.addEventListener("load", () => resolve(reader.result));
+          reader.addEventListener("error", () => reject(new Error(`„${file.name}“ konnte nicht gelesen werden.`)));
+          reader.readAsDataURL(file);
+        });
+      }
 
-		</div>
+      function connectImageInput(input, list) {
+        input.addEventListener("change", async () => {
+          const selected = [...input.files];
+          input.value = "";
+          try {
+            const added = await Promise.all(selected.map(async file => {
+              if (!["image/png", "image/jpeg", "image/webp", "image/gif"].includes(file.type)) {
+                throw new Error(`„${file.name}“ hat kein unterstütztes Bildformat.`);
+              }
+              if (file.size > MAX_IMAGE_BYTES) throw new Error(`„${file.name}“ ist größer als 1 MB.`);
+              const data = await readFileAsDataUrl(file);
+              return { name: file.name.replace(/\.[^.]+$/, "").slice(0, 100) || "Bild", data };
+            }));
+            added.forEach(image => addImageRow(image, list));
+          } catch (error) {
+            setStatus(`Bild konnte nicht hinzugefügt werden: ${error.message}`);
+          }
+        });
+      }
 
-		<!-- Scripts -->
-			<script src="assets/js/jquery.min.js"></script>
-			<script src="assets/js/jquery.dropotron.min.js"></script>
-			<script src="assets/js/jquery.scrolly.min.js"></script>
-			<script src="assets/js/browser.min.js"></script>
-			<script src="assets/js/breakpoints.min.js"></script>
-			<script src="assets/js/util.js"></script>
-			<script src="assets/js/main.js"></script>
-			<script src="assets/js/language.js"></script>
+      connectImageInput(treeImageFiles, treeImagesList);
+      connectImageInput(galleryImageFiles, galleryImagesList);
 
-	</body>
+      function persist() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(people));
+          return true;
+        } catch (error) {
+          setStatus("Speichern fehlgeschlagen: " + error.message);
+          return false;
+        }
+      }
+
+      function setStatus(message = "") {
+        document.getElementById("status").textContent = message;
+      }
+
+      function escapeHtml(value) {
+        return String(value ?? "").replace(/[&<>"']/g, char => ({
+          "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+        })[char]);
+      }
+
+      function personName(id) {
+        return people.find(person => person.id === id)?.name || "";
+      }
+
+      function refreshSelects() {
+        const currentId = fields.id.value;
+        [fields.father, fields.mother, fields.spouse].forEach(select => {
+          const value = select.value;
+          select.replaceChildren(new Option("Nicht angegeben", ""));
+          people.filter(person => person.id !== currentId)
+            .slice().sort((a, b) => a.name.localeCompare(b.name, "de"))
+            .forEach(person => select.add(new Option(person.name, person.id)));
+          if (people.some(person => person.id === value && person.id !== currentId)) select.value = value;
+        });
+      }
+
+      function getGenerations() {
+        const memo = new Map();
+        const active = new Set();
+        function depth(person) {
+          if (memo.has(person.id)) return memo.get(person.id);
+          if (Number.isInteger(person.generation) && person.generation >= 1 && person.generation <= 1000) {
+            memo.set(person.id, person.generation - 1);
+            return person.generation - 1;
+          }
+          if (active.has(person.id)) return 0;
+          active.add(person.id);
+          const parentDepths = [person.father, person.mother]
+            .map(id => people.find(candidate => candidate.id === id))
+            .filter(Boolean)
+            .map(depth);
+          active.delete(person.id);
+          const result = parentDepths.length ? Math.max(...parentDepths) + 1 : 0;
+          memo.set(person.id, result);
+          return result;
+        }
+        people.forEach(person => depth(person));
+        const alignedPartners = new Set();
+        people.forEach(person => {
+          if (alignedPartners.has(person.id)) return;
+          const partner = getPartner(person);
+          if (!partner) return;
+          alignedPartners.add(person.id);
+          alignedPartners.add(partner.id);
+          const sharedDepth = Math.max(memo.get(person.id), memo.get(partner.id));
+          memo.set(person.id, sharedDepth);
+          memo.set(partner.id, sharedDepth);
+        });
+        const generations = new Map();
+        let maxGeneration = 0;
+        people.forEach(person => {
+          const generation = memo.get(person.id);
+          maxGeneration = Math.max(maxGeneration, generation);
+          if (!generations.has(generation)) generations.set(generation, []);
+          generations.get(generation).push(person);
+        });
+        return Array.from({ length: maxGeneration + 2 }, (_, generation) => [generation, generations.get(generation) || []]);
+      }
+
+      function getPartner(person, entries = people) {
+        return entries.find(candidate => candidate.id === person.spouse)
+          || entries.find(candidate => candidate.spouse === person.id)
+          || null;
+      }
+
+      function synchronizePartnerGenerations(entries = people) {
+        const visited = new Set();
+        entries.forEach(person => {
+          if (visited.has(person.id)) return;
+          const partner = getPartner(person, entries);
+          if (!partner) return;
+          visited.add(person.id);
+          visited.add(partner.id);
+          const generation = Math.max(person.generation || 0, partner.generation || 0) || null;
+          person.generation = generation;
+          partner.generation = generation;
+        });
+      }
+
+      function alignParentsForPerson(personId) {
+        const person = people.find(entry => entry.id === personId);
+        if (!person) return;
+        const parentIds = [person.father, person.mother].filter(Boolean);
+        if (!parentIds.length) return;
+        const generationById = new Map(
+          getGenerations().flatMap(([generation, members]) => members.map(member => [member.id, generation + 1]))
+        );
+        const targetGeneration = Math.min(1000, Math.max(
+          generationById.get(person.id) || 1,
+          ...parentIds.map(parentId => (generationById.get(parentId) || 1) + 1)
+        ));
+        const setGeneration = (id, generation) => {
+          const entry = people.find(candidate => candidate.id === id);
+          if (!entry) return;
+          entry.generation = generation;
+          const partner = getPartner(entry);
+          if (partner) partner.generation = generation;
+        };
+        parentIds.forEach(parentId => setGeneration(parentId, targetGeneration - 1));
+        setGeneration(person.id, targetGeneration);
+      }
+
+      function orderPartnerPair(pair) {
+        return pair.slice().sort((a, b) => {
+          if (a.gender === "male" && b.gender !== "male") return -1;
+          if (b.gender === "male" && a.gender !== "male") return 1;
+          return people.indexOf(a) - people.indexOf(b);
+        });
+      }
+
+      function orderGenerationsByChildren(generations) {
+        const ordered = new Map();
+        let nextGenerationRanks = new Map();
+        [...generations].reverse().forEach(([generation, members]) => {
+          const memberIds = new Set(members.map(person => person.id));
+          const parentById = new Map(members.map(person => [person.id, person.id]));
+          const find = id => {
+            const parent = parentById.get(id);
+            if (parent !== id) parentById.set(id, find(parent));
+            return parentById.get(id);
+          };
+          const unite = (leftId, rightId) => {
+            if (memberIds.has(leftId) && memberIds.has(rightId)) {
+              parentById.set(find(rightId), find(leftId));
+            }
+          };
+          members.forEach(person => {
+            const partner = getPartner(person);
+            if (partner) unite(person.id, partner.id);
+          });
+          people.forEach(child => {
+            if (child.father && child.mother) unite(child.father, child.mother);
+          });
+          const groupsByRoot = new Map();
+          members.forEach(person => {
+            const root = find(person.id);
+            if (!groupsByRoot.has(root)) groupsByRoot.set(root, []);
+            groupsByRoot.get(root).push(person);
+          });
+          const groups = [];
+          groupsByRoot.forEach(group => groups.push(orderPartnerPair(group)));
+
+          const originalOrder = new Map(members.map((person, index) => [person.id, index]));
+          const score = group => {
+            const childRanks = people
+              .filter(child => nextGenerationRanks.has(child.id)
+                && (group.some(parent => parent.id === child.father)
+                  || group.some(parent => parent.id === child.mother)))
+              .map(child => nextGenerationRanks.get(child.id));
+            return childRanks.length
+              ? childRanks.reduce((sum, rank) => sum + rank, 0) / childRanks.length
+              : null;
+          };
+          groups.sort((a, b) => {
+            const aScore = score(a);
+            const bScore = score(b);
+            if (aScore !== null && bScore !== null && aScore !== bScore) return aScore - bScore;
+            if (aScore !== null) return -1;
+            if (bScore !== null) return 1;
+            return Math.min(...a.map(person => originalOrder.get(person.id)))
+              - Math.min(...b.map(person => originalOrder.get(person.id)));
+          });
+
+          const currentRanks = new Map();
+          groups.forEach((group, index) => {
+            const childPosition = score(group);
+            const position = childPosition === null ? index : childPosition;
+            group.forEach(person => currentRanks.set(person.id, position));
+          });
+          ordered.set(generation, groups);
+          nextGenerationRanks = currentRanks;
+        });
+        return new Map([...ordered].sort((a, b) => a[0] - b[0]));
+      }
+
+      function splitPersonName(fullName) {
+        const parts = fullName.trim().split(/\s+/);
+        if (parts.length < 2) return { first: parts[0] || "", last: "" };
+        return { first: parts[0], last: parts.slice(1).join(" ") };
+      }
+
+      function render() {
+        const tree = document.getElementById("tree");
+        const count = document.getElementById("person-count");
+        count.textContent = `${people.length} ${people.length === 1 ? "Person" : "Personen"}`;
+        refreshSelects();
+        if (!people.length) {
+          tree.innerHTML = '<div class="empty-state"><div class="empty-icon" aria-hidden="true">♧</div><h3>Ihre Familiengeschichte beginnt hier</h3><p>Tragen Sie die erste Person ein. Anschließend können Sie Eltern und Partner zuordnen und Ihren Stammbaum Generation für Generation erweitern.</p></div>';
+          return;
+        }
+        const orderedGenerations = orderGenerationsByChildren(getGenerations());
+        tree.innerHTML = `<div class="tree-canvas"><svg class="tree-connections" aria-hidden="true"></svg>${[...orderedGenerations].map(([generation, groups]) => `
+          <section class="generation" data-generation="${generation + 1}" aria-label="Generation ${Number(generation) + 1}, Personen hier ablegen">
+            <div class="generation-label">Generation ${Number(generation) + 1}</div>
+            <div class="generation-cards">
+              ${groups.map(pair => {
+                const renderPerson = person => {
+                  const dates = [person.birth ? `* ${escapeHtml(person.birth)}` : "", person.death ? `† ${escapeHtml(person.death)}` : ""].filter(Boolean).join(" · ");
+                  const relations = [
+                    person.father && `Vater: ${escapeHtml(personName(person.father))}`,
+                    person.mother && `Mutter: ${escapeHtml(personName(person.mother))}`,
+                    person.spouse && `Partner/in: ${escapeHtml(personName(person.spouse))}`
+                  ].filter(Boolean);
+                  const links = normalizeLinks(Array.isArray(person.links) ? person.links : []);
+                  const images = normalizeImages(Array.isArray(person.images) ? person.images : []);
+                  const additionalImages = normalizeImages(Array.isArray(person.additionalImages) ? person.additionalImages : []);
+                  return `<article class="person-card" draggable="true" data-person-id="${escapeHtml(person.id)}">
+                    <div class="person-top">
+                      ${(() => { const nameParts = splitPersonName(person.name); return `<div class="person-name"><span class="person-name-first">${escapeHtml(nameParts.first)}</span>${nameParts.last ? `<span class="person-name-last">${escapeHtml(nameParts.last)}</span>` : ""}</div>`; })()}
+                    </div>
+                    ${dates ? `<div class="person-dates">${dates}</div>` : ""}
+                    ${person.place ? `<div class="person-place">${escapeHtml(person.place)}</div>` : ""}
+                    ${relations.length ? `<div class="person-relations">${relations.map(line => `<div>${line}</div>`).join("")}</div>` : ""}
+                    ${links.length ? `<div class="person-links">${links.map(link => `<a href="${escapeHtml(link.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(link.name)}</a>`).join("")}</div>` : ""}
+                    ${additionalImages.length ? `<div class="person-links additional-image-links" aria-label="Weitere Bilder">${additionalImages.map(image => `<a href="${image.data}" target="_blank" rel="noopener noreferrer">${escapeHtml(image.name)}</a>`).join("")}</div>` : ""}
+                    ${images.length ? `<div class="person-images">${images.map(image => `<figure class="person-image"><a href="${image.data}" target="_blank" rel="noopener noreferrer" aria-label="Bild ${escapeHtml(image.name)} öffnen"><img src="${image.data}" alt="${escapeHtml(image.name)}" loading="lazy"></a><figcaption>${escapeHtml(image.name)}</figcaption></figure>`).join("")}</div>` : ""}
+                    ${person.notes ? `<div class="person-notes">${escapeHtml(person.notes)}</div>` : ""}
+                    <div class="card-actions">
+                      <button class="icon-button" type="button" data-edit="${escapeHtml(person.id)}" aria-label="Eintrag von ${escapeHtml(person.name)} bearbeiten">Bearbeiten</button>
+                      <button class="icon-button" type="button" data-delete="${escapeHtml(person.id)}" aria-label="Eintrag von ${escapeHtml(person.name)} löschen">Löschen</button>
+                    </div>
+                  </article>`;
+                };
+                return `<div class="person-pair">${pair.map(renderPerson).join("")}</div>`;
+              })}
+            </div>
+          </section>`).join("")}</div>`;
+        alignGenerationGroups();
+        drawConnections();
+      }
+
+      function alignGenerationGroups() {
+        const rows = [...document.querySelectorAll(".generation")];
+        const groupByPerson = new Map();
+        const rowByPerson = new Map();
+        const offsetsByGroup = new Map();
+        rows.forEach((row, rowIndex) => {
+          row.querySelectorAll("[data-person-id]").forEach(card => {
+            groupByPerson.set(card.dataset.personId, card.closest(".person-pair"));
+            rowByPerson.set(card.dataset.personId, rowIndex);
+          });
+        });
+
+        const parentGroupFor = person => [person.father, person.mother]
+          .map(parentId => groupByPerson.get(parentId))
+          .find(Boolean);
+        rows.forEach(row => {
+          row.querySelectorAll(".person-pair").forEach(group => {
+            const cards = [...group.querySelectorAll("[data-person-id]")];
+            if (cards.length < 2) return;
+            let requiredGap = 8;
+            for (let leftIndex = 0; leftIndex < cards.length; leftIndex += 1) {
+              const leftPerson = people.find(person => person.id === cards[leftIndex].dataset.personId);
+              const leftParentGroup = leftPerson && parentGroupFor(leftPerson);
+              if (!leftParentGroup) continue;
+              for (let rightIndex = leftIndex + 1; rightIndex < cards.length; rightIndex += 1) {
+                const rightPerson = people.find(person => person.id === cards[rightIndex].dataset.personId);
+                const rightParentGroup = rightPerson && parentGroupFor(rightPerson);
+                if (!rightParentGroup || rightParentGroup === leftParentGroup) continue;
+                const leftWidth = leftParentGroup.getBoundingClientRect().width;
+                const rightWidth = rightParentGroup.getBoundingClientRect().width;
+                const leftCardWidth = cards[leftIndex].getBoundingClientRect().width;
+                const rightCardWidth = cards[rightIndex].getBoundingClientRect().width;
+                requiredGap = Math.max(requiredGap,
+                  (leftWidth + rightWidth) / 2 + 12 - (leftCardWidth + rightCardWidth) / 2);
+              }
+            }
+            if (requiredGap > 8) group.style.gap = `${requiredGap}px`;
+          });
+        });
+
+        rows.slice().reverse().forEach(row => {
+          const rowIndex = rows.indexOf(row);
+          const groups = [...row.querySelectorAll(".person-pair")];
+          groups.forEach(group => {
+            const parentIds = new Set([...group.querySelectorAll("[data-person-id]")]
+              .map(card => card.dataset.personId));
+            const childCards = [];
+            people.forEach(child => {
+              if (!parentIds.has(child.father) && !parentIds.has(child.mother)) return;
+              const childGroup = groupByPerson.get(child.id);
+              const childCard = childGroup?.querySelector(`[data-person-id="${CSS.escape(child.id)}"]`);
+              if (childCard && rowByPerson.get(child.id) > rowIndex) childCards.push(childCard);
+            });
+            if (!childCards.length) return;
+            const targetCenter = childCards.reduce((sum, childCard) => {
+              const rect = childCard.getBoundingClientRect();
+              return sum + rect.left + rect.width / 2;
+            }, 0) / childCards.length;
+            const rect = group.getBoundingClientRect();
+            const currentCenter = rect.left + rect.width / 2;
+            const offset = targetCenter - currentCenter;
+            offsetsByGroup.set(group, offset);
+            group.style.transform = `translateX(${offset}px)`;
+          });
+          const positionedGroups = groups
+            .map(group => ({ group, rect: group.getBoundingClientRect() }))
+            .sort((a, b) => a.rect.left - b.rect.left);
+          let cumulativeGap = 0;
+          const blocks = [];
+          positionedGroups.forEach(({ rect }, index) => {
+            const block = {
+              start: index,
+              end: index,
+              total: rect.left - cumulativeGap,
+              count: 1
+            };
+            while (blocks.length && blocks[blocks.length - 1].total / blocks[blocks.length - 1].count
+              > block.total / block.count) {
+              const previous = blocks.pop();
+              block.start = previous.start;
+              block.total += previous.total;
+              block.count += previous.count;
+            }
+            blocks.push(block);
+            cumulativeGap += rect.width + 12;
+          });
+          let precedingOffset = 0;
+          blocks.forEach(block => {
+            const position = block.total / block.count;
+            for (let index = block.start; index <= block.end; index += 1) {
+              const { group, rect } = positionedGroups[index];
+              const targetLeft = position + precedingOffset;
+              const offset = (offsetsByGroup.get(group) || 0) + targetLeft - rect.left;
+              group.style.transform = `translateX(${offset}px)`;
+              offsetsByGroup.set(group, offset);
+              precedingOffset += rect.width + 12;
+            }
+          });
+        });
+
+        const canvas = document.querySelector(".tree-canvas");
+        const firstRowLeft = rows[0]?.querySelector(".generation-cards")?.getBoundingClientRect().left;
+        const groups = [...(canvas?.querySelectorAll(".person-pair") || [])];
+        if (firstRowLeft === undefined || !groups.length) return;
+        const leftmostGroup = Math.min(...groups.map(group => group.getBoundingClientRect().left));
+        const shift = Math.max(0, firstRowLeft - leftmostGroup);
+        if (!shift) return;
+        groups.forEach(group => {
+          group.style.transform = `translateX(${(offsetsByGroup.get(group) || 0) + shift}px)`;
+        });
+      }
+
+      const svgNamespace = "http://www.w3.org/2000/svg";
+
+      function drawConnections() {
+        const canvas = document.querySelector(".tree-canvas");
+        const svg = canvas?.querySelector(".tree-connections");
+        if (!canvas || !svg) return;
+        const canvasRect = canvas.getBoundingClientRect();
+        const width = canvas.scrollWidth;
+        const height = canvas.scrollHeight;
+        svg.setAttribute("viewBox", `0 0 ${width} ${height}`);
+        svg.setAttribute("width", width);
+        svg.setAttribute("height", height);
+        svg.style.width = `${width}px`;
+        svg.style.height = `${height}px`;
+        svg.replaceChildren();
+
+        const cards = new Map([...canvas.querySelectorAll("[data-person-id]")]
+          .map(card => [card.dataset.personId, card]));
+        const point = (card, position) => {
+          const rect = card.getBoundingClientRect();
+          const left = rect.left - canvasRect.left;
+          const right = rect.right - canvasRect.left;
+          const top = rect.top - canvasRect.top;
+          const bottom = rect.bottom - canvasRect.top;
+          if (position === "top") return { x: left + rect.width / 2, y: top };
+          if (position === "bottom") return { x: left + rect.width / 2, y: bottom };
+          if (position === "left") return { x: left, y: top + rect.height / 2 };
+          if (position === "right") return { x: right, y: top + rect.height / 2 };
+          return { x: left + rect.width / 2, y: top + rect.height / 2 };
+        };
+        const addPath = (start, end, partner = false) => {
+          const path = document.createElementNS(svgNamespace, "path");
+          path.classList.add("tree-connection");
+          if (partner) {
+            path.classList.add("partner");
+            path.setAttribute("d", `M ${start.x} ${start.y} L ${end.x} ${end.y}`);
+          } else {
+            path.setAttribute("d", `M ${start.x} ${start.y} L ${end.x} ${end.y}`);
+          }
+          svg.append(path);
+        };
+
+        people.forEach(person => {
+          const child = cards.get(person.id);
+          if (!child) return;
+          const parentCards = [...new Set([person.father, person.mother]
+            .filter(Boolean)
+            .map(parentId => cards.get(parentId))
+            .filter(Boolean))];
+          for (const parent of parentCards) {
+            addPath(point(parent, "bottom"), point(child, "top"));
+          }
+          const partnerPerson = getPartner(person);
+          if (partnerPerson && person.id < partnerPerson.id) {
+            const partner = cards.get(partnerPerson.id);
+            if (partner) {
+              const childRect = child.getBoundingClientRect();
+              const partnerRect = partner.getBoundingClientRect();
+              const leftCard = childRect.left <= partnerRect.left ? child : partner;
+              const rightCard = leftCard === child ? partner : child;
+              const leftPoint = point(leftCard, "right");
+              const rightPoint = point(rightCard, "left");
+              const leftRect = leftCard.getBoundingClientRect();
+              const rightRect = rightCard.getBoundingClientRect();
+              const partnerY = (leftRect.top - canvasRect.top + leftRect.height / 2
+                + rightRect.top - canvasRect.top + rightRect.height / 2) / 2;
+              leftPoint.y = partnerY;
+              rightPoint.y = partnerY;
+              addPath(leftPoint, rightPoint, true);
+            }
+          }
+        });
+      }
+
+      window.addEventListener("resize", drawConnections);
+
+      const connectionResizeObserver = new ResizeObserver(() => drawConnections());
+      connectionResizeObserver.observe(document.querySelector(".tree-canvas") || document.body);
+
+      function isAncestor(candidateId, personId, seen = new Set()) {
+        if (!candidateId || seen.has(candidateId)) return false;
+        if (candidateId === personId) return true;
+        seen.add(candidateId);
+        const candidate = people.find(person => person.id === candidateId);
+        return candidate ? isAncestor(candidate.father, personId, seen) || isAncestor(candidate.mother, personId, seen) : false;
+      }
+
+      function resetForm() {
+        form.reset();
+        fields.id.value = "";
+        document.getElementById("form-title").textContent = "Person hinzufügen";
+        document.getElementById("save-button").textContent = "Person hinzufügen";
+        document.getElementById("cancel-button").hidden = true;
+        setLinkRows();
+        setImageRows(treeImagesList);
+        setImageRows(galleryImagesList);
+        setStatus();
+        refreshSelects();
+      }
+
+      form.addEventListener("submit", event => {
+        event.preventDefault();
+        setStatus();
+        const id = fields.id.value;
+        if (fields.father.value && fields.father.value === fields.mother.value) {
+          setStatus("Vater und Mutter müssen unterschiedliche Personen sein.");
+          return;
+        }
+        for (const parentId of [fields.father.value, fields.mother.value].filter(Boolean)) {
+          if (isAncestor(parentId, id)) {
+            setStatus("Diese Zuordnung würde einen Kreislauf im Stammbaum erzeugen.");
+            return;
+          }
+        }
+        const previous = JSON.parse(JSON.stringify(people));
+        const existing = people.find(person => person.id === id);
+        const person = {
+          id: id || (crypto.randomUUID ? crypto.randomUUID() : `${Date.now()}-${Math.random().toString(16).slice(2)}`),
+          name: fields.name.value.trim(),
+          birth: normalizeDate(fields.birth.value),
+          death: normalizeDate(fields.death.value),
+          generation: existing?.generation ?? null,
+          gender: fields.gender.value,
+          place: fields.place.value.trim(),
+          father: fields.father.value,
+          mother: fields.mother.value,
+          spouse: fields.spouse.value,
+          notes: fields.notes.value.trim()
+        };
+        try {
+          person.links = readLinkRows();
+          person.images = readImageRows(treeImagesList);
+          person.additionalImages = readImageRows(galleryImagesList);
+        } catch (error) {
+          setStatus(error.message);
+          return;
+        }
+        if (fields.birth.value.trim() && !parseDate(fields.birth.value)) {
+          setStatus("Das Geburtsdatum muss ein gültiges Datum im Format TT.MM.JJJJ sein.");
+          return;
+        }
+        if (fields.death.value.trim() && !parseDate(fields.death.value)) {
+          setStatus("Das Sterbedatum muss ein gültiges Datum im Format TT.MM.JJJJ sein.");
+          return;
+        }
+        const birthDate = parseDate(person.birth);
+        const deathDate = parseDate(person.death);
+        if (birthDate && deathDate && deathDate.sortValue < birthDate.sortValue) {
+          setStatus("Das Sterbedatum darf nicht vor dem Geburtsdatum liegen.");
+          return;
+        }
+        if (existing) people = people.map(entry => entry.id === id ? person : entry);
+        else people.push(person);
+        if (existing?.spouse && existing.spouse !== person.spouse) {
+          const formerPartner = people.find(entry => entry.id === existing.spouse);
+          if (formerPartner?.spouse === person.id) formerPartner.spouse = "";
+        }
+        if (person.spouse) {
+          const partner = people.find(entry => entry.id === person.spouse);
+          if (partner) {
+            const formerPartner = people.find(entry => entry.id === partner.spouse);
+            if (formerPartner?.spouse === partner.id) formerPartner.spouse = "";
+            partner.spouse = person.id;
+          }
+        }
+        synchronizePartnerGenerations();
+        const parentsChanged = !existing
+          || existing.father !== person.father
+          || existing.mother !== person.mother;
+        if (parentsChanged) alignParentsForPerson(person.id);
+        if (!persist()) {
+          people = previous;
+          return;
+        }
+        resetForm();
+        render();
+      });
+
+      document.getElementById("cancel-button").addEventListener("click", resetForm);
+      document.getElementById("add-link-button").addEventListener("click", () => addLinkRow());
+      const tree = document.getElementById("tree");
+      let panStart = null;
+      tree.addEventListener("mousedown", event => {
+        if (event.button !== 1 || event.target.closest("a, button, input, textarea, select")) return;
+        event.preventDefault();
+        panStart = {
+          x: event.clientX,
+          y: event.clientY,
+          scrollLeft: tree.scrollLeft,
+          scrollTop: tree.scrollTop
+        };
+        tree.classList.add("is-panning");
+      });
+      document.addEventListener("mousemove", event => {
+        if (!panStart) return;
+        tree.scrollLeft = panStart.scrollLeft - (event.clientX - panStart.x);
+        tree.scrollTop = panStart.scrollTop - (event.clientY - panStart.y);
+      });
+      document.addEventListener("mouseup", event => {
+        if (event.button !== 1 || !panStart) return;
+        panStart = null;
+        tree.classList.remove("is-panning");
+      });
+      tree.addEventListener("dragstart", event => {
+        const card = event.target.closest("[data-person-id]");
+        if (!card || event.target.closest("button, a, input")) {
+          event.preventDefault();
+          return;
+        }
+        event.dataTransfer.setData("text/plain", card.dataset.personId);
+        event.dataTransfer.effectAllowed = "move";
+        requestAnimationFrame(() => card.classList.add("is-dragging"));
+      });
+      tree.addEventListener("dragend", event => {
+        event.target.closest("[data-person-id]")?.classList.remove("is-dragging");
+        tree.querySelectorAll(".is-drop-target").forEach(section => section.classList.remove("is-drop-target"));
+      });
+      tree.addEventListener("dragover", event => {
+        const section = event.target.closest("[data-generation]");
+        if (!section) return;
+        event.preventDefault();
+        event.dataTransfer.dropEffect = "move";
+        tree.querySelectorAll(".is-drop-target").forEach(target => {
+          if (target !== section) target.classList.remove("is-drop-target");
+        });
+        section.classList.add("is-drop-target");
+      });
+      tree.addEventListener("dragleave", event => {
+        const section = event.target.closest("[data-generation]");
+        if (section && !section.contains(event.relatedTarget)) section.classList.remove("is-drop-target");
+      });
+      tree.addEventListener("drop", event => {
+        const section = event.target.closest("[data-generation]");
+        if (!section) return;
+        event.preventDefault();
+        const person = people.find(entry => entry.id === event.dataTransfer.getData("text/plain"));
+        const generation = Number(section.dataset.generation);
+        section.classList.remove("is-drop-target");
+        if (!person || !Number.isInteger(generation) || generation < 1 || generation > 1000
+          || person.generation === generation) return;
+        const partner = getPartner(person);
+        const previousGeneration = person.generation;
+        const previousPartnerGeneration = partner?.generation;
+        person.generation = generation;
+        if (partner) partner.generation = generation;
+        if (!persist()) {
+          person.generation = previousGeneration;
+          if (partner) partner.generation = previousPartnerGeneration;
+          render();
+          return;
+        }
+        render();
+        setStatus(`„${person.name}“ wurde Generation ${generation} zugeordnet.`);
+      });
+      tree.addEventListener("click", event => {
+        const editId = event.target.closest("[data-edit]")?.dataset.edit;
+        const deleteId = event.target.closest("[data-delete]")?.dataset.delete;
+        if (editId) {
+          const person = people.find(entry => entry.id === editId);
+          if (!person) return;
+          fields.id.value = person.id;
+          fields.name.value = person.name;
+          fields.birth.value = person.birth || "";
+          fields.death.value = person.death || "";
+          fields.gender.value = person.gender || "";
+          fields.place.value = person.place || "";
+          fields.notes.value = person.notes || "";
+          fields.father.value = person.father || "";
+          fields.mother.value = person.mother || "";
+          fields.spouse.value = person.spouse || "";
+          setLinkRows(Array.isArray(person.links) ? person.links : []);
+          setImageRows(treeImagesList, Array.isArray(person.images) ? person.images : []);
+          setImageRows(galleryImagesList, Array.isArray(person.additionalImages) ? person.additionalImages : []);
+          document.getElementById("form-title").textContent = "Person bearbeiten";
+          document.getElementById("save-button").textContent = "Änderungen speichern";
+          document.getElementById("cancel-button").hidden = false;
+          render();
+          fields.father.value = person.father || "";
+          fields.mother.value = person.mother || "";
+          fields.spouse.value = person.spouse || "";
+          fields.name.focus();
+          return;
+        }
+        if (deleteId) {
+          const person = people.find(entry => entry.id === deleteId);
+          if (!person || !confirm(`Soll „${person.name}“ wirklich gelöscht werden? Zugeordnete Eltern- und Partnerfelder werden ebenfalls geleert.`)) return;
+          const previous = people;
+          people = people.filter(entry => entry.id !== deleteId).map(entry => ({
+            ...entry,
+            father: entry.father === deleteId ? "" : entry.father,
+            mother: entry.mother === deleteId ? "" : entry.mother,
+            spouse: entry.spouse === deleteId ? "" : entry.spouse
+          }));
+          if (persist()) {
+            if (fields.id.value === deleteId) resetForm();
+            render();
+          } else people = previous;
+        }
+      });
+
+      function download(filename, content, mimeType) {
+        const blob = new Blob([content], { type: `${mimeType};charset=utf-8` });
+        const url = URL.createObjectURL(blob);
+        const anchor = document.createElement("a");
+        anchor.href = url;
+        anchor.download = filename;
+        document.body.append(anchor);
+        anchor.click();
+        anchor.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+      }
+
+      function parseImport(data) {
+        const source = Array.isArray(data) ? data
+          : data?.format === "familienchronik-stammbaum" && data.version === 1 ? data.people
+          : null;
+        if (!Array.isArray(source)) {
+          throw new Error("Die Datei ist kein unterstütztes Stammbaum-Backup.");
+        }
+
+        const imported = source.map((person, index) => {
+          if (!person || typeof person !== "object" || Array.isArray(person)
+            || typeof person.id !== "string" || !person.id.trim()
+            || typeof person.name !== "string" || !person.name.trim()) {
+            throw new Error(`Der Eintrag ${index + 1} enthält keine gültige ID oder keinen Namen.`);
+          }
+          const entry = { id: person.id, name: person.name.trim() };
+          for (const key of ["birth", "death"]) {
+            const value = person[key] ?? "";
+            if (typeof value !== "string" || (value.trim() && !normalizeDate(value))) {
+              throw new Error(`Das ${key === "birth" ? "Geburts" : "Sterbe"}datum in Eintrag ${index + 1} ist ungültig.`);
+            }
+            entry[key] = normalizeDate(value);
+          }
+          const gender = person.gender ?? "";
+          if (!["", "male", "female", "diverse"].includes(gender)) {
+            throw new Error(`Das Geschlecht in Eintrag ${index + 1} ist ungültig.`);
+          }
+          entry.gender = gender;
+          const generation = person.generation ?? null;
+          if (generation !== null && (!Number.isInteger(generation) || generation < 1 || generation > 1000)) {
+            throw new Error(`Die Generation in Eintrag ${index + 1} muss eine ganze Zahl zwischen 1 und 1000 sein.`);
+          }
+          entry.generation = generation;
+          for (const key of ["place", "father", "mother", "spouse", "notes"]) {
+            const value = person[key] ?? "";
+            if (typeof value !== "string") {
+              throw new Error(`Der Eintrag ${index + 1} enthält einen ungültigen Wert (${key}).`);
+            }
+            entry[key] = value;
+          }
+          entry.links = normalizeLinks(person.links ?? []);
+          entry.images = normalizeImages(person.images ?? []);
+          entry.additionalImages = normalizeImages(person.additionalImages ?? []);
+          return entry;
+        });
+
+        synchronizePartnerGenerations(imported);
+
+        const ids = new Set(imported.map(person => person.id));
+        if (ids.size !== imported.length) throw new Error("Die Datei enthält doppelte Personen-IDs.");
+        for (const person of imported) {
+          if (person.father && (!ids.has(person.father) || person.father === person.id)
+            || person.mother && (!ids.has(person.mother) || person.mother === person.id)
+            || person.spouse && (!ids.has(person.spouse) || person.spouse === person.id)) {
+            throw new Error(`Eine Beziehung von „${person.name}“ verweist auf eine unbekannte oder ungültige Person.`);
+          }
+          if (person.father && person.father === person.mother) {
+            throw new Error(`Bei „${person.name}“ sind Vater und Mutter dieselbe Person.`);
+          }
+        }
+        return imported;
+      }
+
+      document.getElementById("backup-button").addEventListener("click", () => {
+        const backup = {
+          format: "familienchronik-stammbaum",
+          version: 1,
+          people
+        };
+        download("mein-stammbaum.json", JSON.stringify(backup, null, 2), "application/json");
+      });
+
+      const importFile = document.getElementById("import-file");
+      document.getElementById("import-button").addEventListener("click", () => importFile.click());
+      importFile.addEventListener("change", async () => {
+        const file = importFile.files[0];
+        if (!file) return;
+        try {
+          const imported = parseImport(JSON.parse(await file.text()));
+          if (people.length && !confirm("Der aktuell gespeicherte Stammbaum wird durch den importierten Stammbaum ersetzt. Möchten Sie fortfahren?")) return;
+          const previous = people;
+          people = imported;
+          if (!persist()) {
+            people = previous;
+            return;
+          }
+          resetForm();
+          render();
+          setStatus(`Stammbaum mit ${people.length} ${people.length === 1 ? "Person" : "Personen"} importiert.`);
+        } catch (error) {
+          setStatus("Import fehlgeschlagen: " + error.message);
+        } finally {
+          importFile.value = "";
+        }
+      });
+
+      function exportRows() {
+        const generationById = new Map(
+          getGenerations().flatMap(([generation, members]) => members.map(person => [person.id, generation + 1]))
+        );
+        return people.map(person => ({
+          "Vor- und Nachname": person.name,
+          "Geboren": person.birth,
+          "Verstorben": person.death,
+          "Geschlecht": person.gender === "male" ? "Männlich" : person.gender === "female" ? "Weiblich" : person.gender === "diverse" ? "Divers" : "",
+          "Generation": generationById.get(person.id),
+          "Geburtsort oder Wohnort": person.place,
+          "Vater": personName(person.father),
+          "Mutter": personName(person.mother),
+          "Partner/in": personName(person.spouse),
+          "Links": (person.links || []).map(link => `${link.name}: ${link.url}`).join("\n"),
+          "Bilder im Stammbaum": (person.images || []).map(image => image.name).join("\n"),
+          "Weitere Bilder": (person.additionalImages || []).map(image => image.name).join("\n"),
+          "Notizen": person.notes
+        }));
+      }
+
+      function pdfSafeText(value) {
+        return String(value || "")
+          .replace(/\\/g, "\\\\")
+          .replace(/\(/g, "\\(")
+          .replace(/\)/g, "\\)")
+          .replace(/ä/g, "\\344")
+          .replace(/Ä/g, "\\304")
+          .replace(/ö/g, "\\366")
+          .replace(/Ö/g, "\\326")
+          .replace(/ü/g, "\\374")
+          .replace(/Ü/g, "\\334")
+          .replace(/ß/g, "\\337")
+          .replace(/[^\x20-\x7E\\]/g, "?");
+      }
+
+      function createIndependentPdf(orientation) {
+        const canvas = document.querySelector(".tree-canvas");
+        if (!canvas) return;
+        const canvasRect = canvas.getBoundingClientRect();
+        const canvasWidth = canvas.scrollWidth;
+        const canvasHeight = canvas.scrollHeight;
+        const landscape = orientation === "landscape";
+        const pageWidth = landscape ? 842 : 595;
+        const pageHeight = landscape ? 595 : 842;
+        const margin = 28;
+        const scale = Math.min(
+          (pageWidth - margin * 2) / canvasWidth,
+          (pageHeight - margin * 2) / canvasHeight
+        );
+        const offsetX = (pageWidth - canvasWidth * scale) / 2;
+        const offsetY = (pageHeight - canvasHeight * scale) / 2;
+
+        const mapX = value => offsetX + value * scale;
+        const mapY = value => pageHeight - (offsetY + value * scale);
+
+        let content = "0.961 0.953 0.929 rg 0 0 " + pageWidth + " " + pageHeight + " re f\n";
+        const pdfCardHeight = person => {
+          let height = 30;
+          height += person.name ? 17 : 0;
+          if (person.birth || person.death) height += 12;
+          if (person.place) height += 12;
+          const relationCount = [person.father, person.mother, person.spouse].filter(Boolean).length;
+          height += relationCount * 7;
+          if (person.notes) height += 7;
+          return Math.max(58, height);
+        };
+        const generationHeightByCard = new Map();
+        [...canvas.querySelectorAll(".generation")].forEach(generation => {
+          const cardsInGeneration = [...generation.querySelectorAll(".person-card")];
+          const height = cardsInGeneration.length
+            ? Math.max(...cardsInGeneration.map(card => {
+                const person = people.find(entry => entry.id === card.dataset.personId);
+                return person ? pdfCardHeight(person) : 58;
+              }))
+            : 58;
+          cardsInGeneration.forEach(card => generationHeightByCard.set(card.dataset.personId, height));
+        });
+        const cards = new Map([...canvas.querySelectorAll("[data-person-id]")]
+          .map(card => [card.dataset.personId, card]));
+
+        people.forEach(person => {
+          const child = cards.get(person.id);
+          if (!child) return;
+
+          for (const parentId of [person.father, person.mother].filter(Boolean)) {
+            const parent = cards.get(parentId);
+            if (!parent) continue;
+            const parentRect = parent.getBoundingClientRect();
+            const childRect = child.getBoundingClientRect();
+            const parentEntry = people.find(entry => entry.id === parentId);
+            const parentHeight = (generationHeightByCard.get(parentId) || (parentEntry ? pdfCardHeight(parentEntry) : 58)) * scale;
+            const childHeight = (generationHeightByCard.get(person.id) || pdfCardHeight(person)) * scale;
+            const startX = mapX(parentRect.left - canvasRect.left + parentRect.width / 2);
+            const startY = mapY(parentRect.top - canvasRect.top) - parentHeight;
+            const endX = mapX(childRect.left - canvasRect.left + childRect.width / 2);
+            const endY = mapY(childRect.top - canvasRect.top);
+            content += `q 0.51 0.58 0.54 RG 1.8 w [] 0 d ${startX.toFixed(2)} ${startY.toFixed(2)} m ${endX.toFixed(2)} ${endY.toFixed(2)} l S Q\n`;
+          }
+
+          const partner = getPartner(person);
+          if (partner && person.id < partner.id) {
+            const partnerCard = cards.get(partner.id);
+            if (!partnerCard) return;
+            const firstRect = child.getBoundingClientRect();
+            const secondRect = partnerCard.getBoundingClientRect();
+            const leftRect = firstRect.left <= secondRect.left ? firstRect : secondRect;
+            const rightRect = leftRect === firstRect ? secondRect : firstRect;
+            const leftCard = leftRect === firstRect ? child : partnerCard;
+            const rightCard = rightRect === firstRect ? child : partnerCard;
+            const leftPerson = people.find(entry => entry.id === leftCard.dataset.personId);
+            const rightPerson = people.find(entry => entry.id === rightCard.dataset.personId);
+            const leftHeight = (leftPerson ? (generationHeightByCard.get(leftPerson.id) || pdfCardHeight(leftPerson)) : 58) * scale;
+            const rightHeight = (rightPerson ? (generationHeightByCard.get(rightPerson.id) || pdfCardHeight(rightPerson)) : 58) * scale;
+            const leftTop = mapY(leftRect.top - canvasRect.top);
+            const rightTop = mapY(rightRect.top - canvasRect.top);
+            const leftCenter = leftTop - leftHeight / 2;
+            const rightCenter = rightTop - rightHeight / 2;
+            const lineY = (leftCenter + rightCenter) / 2;
+            const startX = mapX(leftRect.right - canvasRect.left);
+            const endX = mapX(rightRect.left - canvasRect.left);
+            content += `q 0.63 0.48 0.26 RG 1.5 w [5 5] 0 d ${startX.toFixed(2)} ${lineY.toFixed(2)} m ${endX.toFixed(2)} ${lineY.toFixed(2)} l S Q\n`;
+          }
+        });
+
+        people.forEach(person => {
+          const card = cards.get(person.id);
+          if (!card) return;
+          const rect = card.getBoundingClientRect();
+          const x = mapX(rect.left - canvasRect.left);
+          const topInPdf = mapY(rect.top - canvasRect.top);
+          const w = rect.width * scale;
+          const generationHeight = generationHeightByCard.get(person.id) || rect.height;
+          const h = Math.max(58, generationHeight) * scale;
+          const y = topInPdf - h;
+          const radius = Math.max(2, 12 * scale);
+          const roundedRect = `
+            ${x + radius} ${y} m
+            ${x + w - radius} ${y} l
+            ${x + w - radius / 2} ${y} ${x + w} ${y + radius / 2} ${x + w} ${y + radius} c
+            ${x + w} ${y + h - radius} l
+            ${x + w} ${y + h - radius / 2} ${x + w - radius / 2} ${y + h} ${x + w - radius} ${y + h} c
+            ${x + radius} ${y + h} l
+            ${x + radius / 2} ${y + h} ${x} ${y + h - radius / 2} ${x} ${y + h - radius} c
+            ${x} ${y + radius} l
+            ${x} ${y + radius / 2} ${x + radius / 2} ${y} ${x + radius} ${y} c
+          `;
+          content += `q 1 1 1 rg ${roundedRect} f 0.87 0.90 0.86 RG 0.9 w ${roundedRect} s Q\n`;
+          content += `q 0.18 0.41 0.32 rg ${x.toFixed(2)} ${(y + h - 3 * scale).toFixed(2)} ${w.toFixed(2)} ${(3 * scale).toFixed(2)} re f Q\n`;
+
+          const textX = x + 15 * scale;
+          let textY = y + h - 18 * scale;
+          const pdfName = person.name.length > 24 ? person.name.slice(0, 23).trimEnd() + "…" : person.name;
+          const name = pdfSafeText(pdfName);
+          content += `BT /F1 ${(17 * scale).toFixed(2)} Tf 0.12 0.19 0.17 rg ${textX.toFixed(2)} ${textY.toFixed(2)} Td (${name}) Tj ET\n`;
+
+          textY -= 14 * scale;
+          const dates = [person.birth ? `* ${person.birth}` : "", person.death ? `\u2020 ${person.death}` : ""].filter(Boolean).join("  ·  ");
+          if (dates) {
+            content += `BT /F1 ${(12 * scale).toFixed(2)} Tf 0.40 0.45 0.43 rg ${textX.toFixed(2)} ${textY.toFixed(2)} Td (${pdfSafeText(dates)}) Tj ET\n`;
+            textY -= 12 * scale;
+          }
+          if (person.place) {
+            content += `BT /F1 ${(12 * scale).toFixed(2)} Tf 0.27 0.33 0.30 rg ${textX.toFixed(2)} ${textY.toFixed(2)} Td (${pdfSafeText(person.place)}) Tj ET\n`;
+            textY -= 12 * scale;
+          }
+
+          const relationLines = [
+            person.father ? `Vater: ${personName(person.father)}` : "",
+            person.mother ? `Mutter: ${personName(person.mother)}` : "",
+            person.spouse ? `Partner/in: ${personName(person.spouse)}` : ""
+          ].filter(Boolean);
+          relationLines.forEach(relation => {
+            content += `BT /F1 ${(6 * scale).toFixed(2)} Tf 0.40 0.45 0.43 rg ${textX.toFixed(2)} ${textY.toFixed(2)} Td (${pdfSafeText(relation)}) Tj ET\n`;
+            textY -= 7 * scale;
+          });
+
+          if (person.notes) {
+            const note = person.notes.replace(/\s+/g, " ").slice(0, 80);
+            content += `BT /F1 ${(5.8 * scale).toFixed(2)} Tf 0.35 0.40 0.37 rg ${textX.toFixed(2)} ${textY.toFixed(2)} Td (${pdfSafeText(note)}) Tj ET\n`;
+          }
+        });
+
+        const objects = [];
+        objects[1] = "<< /Type /Catalog /Pages 2 0 R >>";
+        objects[2] = "<< /Type /Pages /Kids [3 0 R] /Count 1 >>";
+        objects[3] = `<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${pageWidth} ${pageHeight}] /Resources << /Font << /F1 4 0 R >> >> /Contents 5 0 R >>`;
+        objects[4] = "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>";
+        objects[5] = `<< /Length ${content.length} >>\nstream\n${content}endstream`;
+
+        let pdf = "%PDF-1.4\n";
+        const offsets = [0];
+        for (let index = 1; index <= 5; index += 1) {
+          offsets[index] = pdf.length;
+          pdf += `${index} 0 obj\n${objects[index]}\nendobj\n`;
+        }
+        const xrefOffset = pdf.length;
+        pdf += `xref\n0 6\n0000000000 65535 f \n`;
+        for (let index = 1; index <= 5; index += 1) {
+          pdf += `${String(offsets[index]).padStart(10, "0")} 00000 n \n`;
+        }
+        pdf += `trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n${xrefOffset}\n%%EOF`;
+
+        const bytes = new Uint8Array(pdf.length);
+        for (let index = 0; index < pdf.length; index += 1) {
+          bytes[index] = pdf.charCodeAt(index) & 0xff;
+        }
+        const blob = new Blob([bytes], { type: "application/pdf" });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement("a");
+        link.href = url;
+        link.download = "mein-stammbaum.pdf";
+        link.click();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+      }
+
+      document.getElementById("pdf-button").addEventListener("click", () => {
+        if (!people.length) return setStatus("Fügen Sie zuerst mindestens eine Person hinzu.");
+        const orientation = document.getElementById("print-format").value;
+        createIndependentPdf(orientation);
+      });
+
+      window.addEventListener("beforeprint", () => {
+        const canvas = document.querySelector(".tree-canvas");
+        const tree = document.getElementById("tree");
+        if (!canvas || !tree) return;
+        drawConnections();
+        const orientation = document.getElementById("print-format").value;
+        const canvasRect = canvas.getBoundingClientRect();
+        const canvasWidth = canvas.scrollWidth;
+        const generationRows = [...canvas.querySelectorAll(".generation")];
+        const layoutHeight = generationRows.length
+          ? Math.max(...generationRows.map(row => row.getBoundingClientRect().bottom - canvasRect.top)) + 8
+          : canvas.scrollHeight;
+        const canvasHeight = layoutHeight;
+        const availableWidth = orientation === "landscape" ? 1122 : 793;
+        const availableHeight = orientation === "landscape" ? 793 : 1122;
+        const scale = Math.min(availableWidth / canvasWidth, availableHeight / canvasHeight);
+        canvas.style.setProperty("--print-scale", scale);
+        canvas.style.setProperty("--print-canvas-width", `${canvasWidth}px`);
+        canvas.style.setProperty("--print-canvas-height", `${canvasHeight}px`);
+        tree.style.setProperty("--print-scale", scale);
+        tree.style.setProperty("--print-width", `${canvasWidth * scale}px`);
+        tree.style.setProperty("--print-height", `${canvasHeight * scale}px`);
+        drawConnections();
+      });
+
+      window.addEventListener("afterprint", () => {
+        const canvas = document.querySelector(".tree-canvas");
+        const tree = document.getElementById("tree");
+        for (const element of [canvas, tree]) {
+          if (!element) continue;
+          for (const property of ["--print-scale", "--print-canvas-width", "--print-canvas-height", "--print-width", "--print-height"]) {
+            element.style.removeProperty(property);
+          }
+        }
+        drawConnections();
+      });
+
+      document.getElementById("word-button").addEventListener("click", () => {
+        if (!people.length) return setStatus("Fügen Sie zuerst mindestens eine Person hinzu.");
+        const rows = exportRows();
+        const html = `<!doctype html><html><head><meta charset="utf-8"><title>Mein Stammbaum</title></head><body>
+          <h1>Mein Stammbaum</h1><table border="1" cellspacing="0" cellpadding="6">
+          <thead><tr>${Object.keys(rows[0]).map(key => `<th>${escapeHtml(key)}</th>`).join("")}</tr></thead>
+          <tbody>${rows.map(row => `<tr>${Object.values(row).map(value => `<td>${escapeHtml(value)}</td>`).join("")}</tr>`).join("")}</tbody>
+          </table></body></html>`;
+        download("mein-stammbaum.doc", html, "application/msword");
+      });
+
+      document.getElementById("excel-button").addEventListener("click", () => {
+        if (!people.length) return setStatus("Fügen Sie zuerst mindestens eine Person hinzu.");
+        const rows = exportRows();
+        const xmlCell = value => `<Cell><Data ss:Type="String">${escapeHtml(value)}</Data></Cell>`;
+        const rowXml = values => `<Row>${values.map(xmlCell).join("")}</Row>`;
+        const headers = Object.keys(rows[0]);
+        const workbook = `<?xml version="1.0" encoding="UTF-8"?>
+          <?mso-application progid="Excel.Sheet"?>
+          <Workbook xmlns="urn:schemas-microsoft-com:office:spreadsheet"
+            xmlns:o="urn:schemas-microsoft-com:office:office"
+            xmlns:x="urn:schemas-microsoft-com:office:excel"
+            xmlns:ss="urn:schemas-microsoft-com:office:spreadsheet">
+            <Worksheet ss:Name="Personen"><Table>${rowXml(headers)}${rows.map(row => rowXml(headers.map(header => row[header]))).join("")}</Table></Worksheet>
+          </Workbook>`;
+        download("mein-stammbaum.xls", workbook, "application/vnd.ms-excel");
+      });
+
+      async function initialize() {
+        const hasSavedState = localStorage.getItem(STORAGE_KEY) !== null;
+        if (!hasSavedState && people.length === 0) {
+          try {
+            const response = await fetch(DEFAULT_STAMMBAUM_URL);
+            if (!response.ok) throw new Error(`HTTP ${response.status}`);
+            people = parseImport(await response.json());
+            synchronizePartnerGenerations();
+            persist();
+          } catch (error) {
+            setStatus("Der Standard-Stammbaum konnte nicht geladen werden: " + error.message);
+          }
+        }
+        render();
+      }
+
+      initialize();
+    })();
+  </script>
+</body>
 </html>
