@@ -266,7 +266,7 @@
         <div id="tree" aria-live="polite"></div>
       </section>
     </div>
-    <p class="footer-note">Ihre Einträge werden ausschließlich in diesem Browser gespeichert. Mit „Stammbaum sichern“ können Sie eine Sicherung erstellen und später wieder importieren.</p>
+    <p class="footer-note">Beim Öffnen wird der aktuelle Stammbaum aus der JSON-Datei geladen. Änderungen werden zusätzlich in diesem Browser gespeichert und beim nächsten erfolgreichen Laden durch den JSON-Stand ersetzt. Mit „Stammbaum sichern“ können Sie eine Sicherung erstellen.</p>
   </main>
 
   <script>
@@ -1573,17 +1573,14 @@
       });
 
       async function initialize() {
-        const hasSavedState = localStorage.getItem(STORAGE_KEY) !== null;
-        if (!hasSavedState && people.length === 0) {
-          try {
-            const response = await fetch(DEFAULT_STAMMBAUM_URL);
-            if (!response.ok) throw new Error(`HTTP ${response.status}`);
-            people = parseImport(await response.json());
-            synchronizePartnerGenerations();
-            persist();
-          } catch (error) {
-            setStatus("Der Standard-Stammbaum konnte nicht geladen werden: " + error.message);
-          }
+        try {
+          const response = await fetch(DEFAULT_STAMMBAUM_URL, { cache: "no-store" });
+          if (!response.ok) throw new Error(`HTTP ${response.status}`);
+          people = parseImport(await response.json());
+          synchronizePartnerGenerations();
+          persist();
+        } catch (error) {
+          setStatus("Der aktuelle Stammbaum konnte nicht geladen werden. Der lokal gespeicherte Stand wird verwendet: " + error.message);
         }
         render();
       }
