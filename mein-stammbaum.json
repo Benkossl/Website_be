@@ -277,8 +277,8 @@
       "name": "Rudolf Kienbacher",
       "birth": "02.01.1944",
       "death": "",
-      "generation": 9,
       "gender": "male",
+      "generation": 9,
       "place": "",
       "father": "",
       "mother": "92b9b89a-d307-4539-85a2-0689bbea79b1",
@@ -1324,8 +1324,8 @@
       "name": "Maria Kienbacher",
       "birth": "01.01.1915",
       "death": "10.03.1987",
-      "generation": 8,
       "gender": "female",
+      "generation": 8,
       "place": "",
       "father": "60fc302a-ad65-41eb-af72-09c790a276d3",
       "mother": "a957cc3b-847d-43c8-bf0e-1ca548930331",
@@ -1350,9 +1350,18 @@
       "place": "",
       "father": "50dfb578-86cc-4d5e-9ae5-4c85c77817bb",
       "mother": "ac4d0a89-ad60-4890-8044-14a3399704fb",
-      "spouse": "a957cc3b-847d-43c8-bf0e-1ca548930331",
+      "spouse": "",
       "notes": "",
-      "links": [],
+      "links": [
+        {
+          "name": "Traubuch",
+          "url": "https://data.matricula-online.eu/en/oesterreich/st-poelten/senftenberg/02%252F06/?pg=61"
+        },
+        {
+          "name": "Sterbebuch",
+          "url": "https://data.matricula-online.eu/en/oesterreich/st-poelten/senftenberg/03%252F06/?pg=68"
+        }
+      ],
       "images": [],
       "additionalImages": []
     },
@@ -1361,8 +1370,8 @@
       "name": "Theresia Leitner",
       "birth": "13.01.1879",
       "death": "",
-      "generation": 7,
       "gender": "female",
+      "generation": 7,
       "place": "",
       "father": "43c00e20-0489-4220-a3cf-374c38c4391e",
       "mother": "de6d8122-3a2c-46cd-91f1-9fdb5459e1c8",
@@ -1374,9 +1383,9 @@
     },
     {
       "id": "50dfb578-86cc-4d5e-9ae5-4c85c77817bb",
-      "name": "Franz Kiebacher",
-      "birth": "",
-      "death": "",
+      "name": "Franz Kienbacher",
+      "birth": "28.09.1836",
+      "death": "02.03.1913",
       "generation": 6,
       "gender": "male",
       "place": "",
@@ -1384,23 +1393,33 @@
       "mother": "",
       "spouse": "ac4d0a89-ad60-4890-8044-14a3399704fb",
       "notes": "",
-      "links": [],
+      "links": [
+        {
+          "name": "Sterbebuch",
+          "url": "https://data.matricula-online.eu/en/oesterreich/st-poelten/senftenberg/03%252F06/?pg=60"
+        }
+      ],
       "images": [],
       "additionalImages": []
     },
     {
       "id": "ac4d0a89-ad60-4890-8044-14a3399704fb",
       "name": "Anna Jammek",
-      "birth": "",
-      "death": "",
+      "birth": "01.01.1840",
+      "death": "02.12.1890",
       "generation": 6,
       "gender": "female",
       "place": "",
-      "father": "",
-      "mother": "",
+      "father": "30f5ff4b-c0b2-4f9e-996e-684059485434",
+      "mother": "6a81daf2-aa44-4a81-9870-c24169d5bde9",
       "spouse": "50dfb578-86cc-4d5e-9ae5-4c85c77817bb",
       "notes": "",
-      "links": [],
+      "links": [
+        {
+          "name": "Sterbebuch",
+          "url": "https://data.matricula-online.eu/en/oesterreich/st-poelten/senftenberg/03%252F05/?pg=208"
+        }
+      ],
       "images": [],
       "additionalImages": []
     },
@@ -1409,8 +1428,8 @@
       "name": "Anton Leitner",
       "birth": "",
       "death": "",
-      "generation": 6,
       "gender": "male",
+      "generation": 6,
       "place": "",
       "father": "",
       "mother": "",
@@ -1425,12 +1444,49 @@
       "name": "Theresia Dimming",
       "birth": "",
       "death": "",
-      "generation": 6,
       "gender": "female",
+      "generation": 6,
       "place": "",
       "father": "",
       "mother": "",
       "spouse": "43c00e20-0489-4220-a3cf-374c38c4391e",
+      "notes": "",
+      "links": [],
+      "images": [],
+      "additionalImages": []
+    },
+    {
+      "id": "30f5ff4b-c0b2-4f9e-996e-684059485434",
+      "name": "Michael Jammek",
+      "birth": "01.01.1814",
+      "death": "05.06.1870",
+      "generation": 5,
+      "gender": "male",
+      "place": "",
+      "father": "",
+      "mother": "",
+      "spouse": "6a81daf2-aa44-4a81-9870-c24169d5bde9",
+      "notes": "",
+      "links": [
+        {
+          "name": "Sterbebuch",
+          "url": "https://data.matricula-online.eu/en/oesterreich/st-poelten/imbach/03-06/?pg=42"
+        }
+      ],
+      "images": [],
+      "additionalImages": []
+    },
+    {
+      "id": "6a81daf2-aa44-4a81-9870-c24169d5bde9",
+      "name": "Anna ??",
+      "birth": "",
+      "death": "",
+      "generation": 5,
+      "gender": "female",
+      "place": "",
+      "father": "",
+      "mother": "",
+      "spouse": "30f5ff4b-c0b2-4f9e-996e-684059485434",
       "notes": "",
       "links": [],
       "images": [],
